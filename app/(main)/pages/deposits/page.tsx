@@ -159,16 +159,42 @@ const Deposits = () => {
         }
     };
 
-    const actionBodyTemplate = (rowData: OrderType) => {
-        const isApprovalPending = rowData.status === 'pending';
-        return (
-            <div className="flex gap-2">
-                <Button label="Approve" icon="pi pi-check" className="p-button-rounded p-button-success p-button-sm" onClick={() => handleApprove(rowData)} disabled={!isApprovalPending} />
-                <Button label="Reject" icon="pi pi-times" className="p-button-rounded p-button-danger p-button-sm" onClick={() => handleReject(rowData)} disabled={!isApprovalPending} />
-            </div>
-        );
-    };
+  const actionBodyTemplate = (rowData: OrderType) => {
+    const isApprovalPending = rowData.status === 'pending';
 
+    return (
+        <div className="flex gap-3">
+            <Button
+                label="Approve"
+                icon="pi pi-check"
+                className="shadow-md transition-transform duration-200 hover:scale-105"
+                style={{
+                    backgroundColor: '#D4A853',
+                    borderColor: '#D4A853',
+                    color: '#fff',
+                    borderRadius: '10px',
+                    padding: '8px 16px'
+                }}
+                onClick={() => handleApprove(rowData)}
+                disabled={!isApprovalPending}
+            />
+            <Button
+                label="Reject"
+                icon="pi pi-times"
+                className="shadow-md transition-transform duration-200 hover:scale-105"
+                style={{
+                    backgroundColor: '#DC3545',
+                    borderColor: '#DC3545',
+                    color: '#fff',
+                    borderRadius: '10px',
+                    padding: '8px 16px'
+                }}
+                onClick={() => handleReject(rowData)}
+                disabled={!isApprovalPending}
+            />
+        </div>
+    );
+};
     const statusBodyTemplate = (rowData: OrderType) => {
         const statusClasses: Record<string, string> = {
             pending: 'bg-yellow-100 text-yellow-800',
